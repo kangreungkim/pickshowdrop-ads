@@ -1,0 +1,27 @@
+{
+  "ads": [
+    {
+      "id": "sample",
+      "enabled": true,
+      "image": "ads/sample_banner.png",
+      "aspect": 3,
+      "link": {
+        "android": "https://play.google.com/store",
+        "ios": "https://apps.apple.com",
+        "default": "https://example.com"
+      }
+    }
+  ],
+  "update": {
+    "android": {
+      "version": "0.9.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pickshowdrop.app",
+      "message": "새 버전이 나오면 이 문구를 바꿔 주세요"
+    },
+    "ios": {
+      "version": "0.9.0",
+      "url": "https://apps.apple.com",
+      "message": "새 버전이 나오면 이 문구를 바꿔 주세요"
+    }
+  }
+}

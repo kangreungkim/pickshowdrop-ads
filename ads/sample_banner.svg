@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#7A4BE0"/></linearGradient></defs>
+<rect width="1200" height="400" fill="url(#g)"/>
+<rect x="60" y="70" width="260" height="260" rx="60" fill="#fff" opacity="0.95"/>
+<text x="190" y="240" font-family="Apple SD Gothic Neo, Helvetica" font-size="130" font-weight="700" fill="#7A4BE0" text-anchor="middle">새</text>
+<text x="370" y="175" font-family="Apple SD Gothic Neo, Helvetica" font-size="72" font-weight="700" fill="#fff">곧 만나요, 새로운 앱</text>
+<text x="372" y="265" font-family="Apple SD Gothic Neo, Helvetica" font-size="44" fill="#fff" opacity="0.9">픽쇼드롭을 만든 팀의 다음 앱 · 미리 보기</text>
+</svg>
