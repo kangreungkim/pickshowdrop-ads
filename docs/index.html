@@ -72,6 +72,9 @@ nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padd
 .slides>svg g.pan{animation:pan 6s ease-in-out infinite}
 @keyframes fade{0%{opacity:0}4%{opacity:1}33%{opacity:1}37%{opacity:0}100%{opacity:0}}
 @keyframes pan{0%{transform:scale(1.18) translate(-6%,-5%)}25%{transform:scale(1.18) translate(6%,-5%)}50%{transform:scale(1.18) translate(6%,5%)}75%{transform:scale(1.18) translate(-6%,5%)}100%{transform:scale(1.18) translate(-6%,-5%)}}
+.cap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;display:none;background:#000}
+.cap.ok{display:block}
+.phone .screen{position:relative}
 .clock{position:absolute;left:5%;bottom:7%;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45);font-weight:700;line-height:1}
 .clock .t{font-size:clamp(30px,5vw,58px);font-weight:900;letter-spacing:.01em}
 .clock .d{font-size:clamp(12px,1.3vw,16px);margin-top:6px;opacity:.92}
@@ -232,6 +235,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
   <div class="stage" aria-label="slideshow preview">
    <div class="tablet"><div class="screen">
+    <img class="cap" data-shot="slideshow" alt="">
     <div class="slides">
      <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><g class="pan" style="transform-origin:50% 50%"><use href="#sunset"/></g></svg>
      <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><g class="pan" style="transform-origin:50% 50%"><use href="#beach"/></g></svg>
@@ -287,6 +291,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
    </div>
    <div class="art">
     <div class="frame"><div class="mat"><div class="screen">
+     <img class="cap" data-shot="frame" alt="">
      <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><use href="#beach"/></svg>
      <div class="clock" style="left:auto;right:6%;text-align:end"><div class="t" id="ft">9:41</div><div class="d" id="fd"></div></div>
     </div></div></div>
@@ -300,11 +305,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="feat">
    <div>
     <span class="kicker" data-t="m3">쉬운 설정</span>
-    <h2 data-t="f3T">한글로 된 설정, 누구나 한눈에</h2>
+    <h2 data-t="f3T">쉬운 설정, 누구나 한눈에</h2>
     <ul id="f3"></ul>
    </div>
    <div class="art">
     <div class="phone"><div class="screen">
+     <img class="cap" data-shot="settings" alt="">
      <div class="ttl" data-t="sTitle">설정</div>
      <div class="row"><span data-t="s1">표시 방식</span><em data-t="s1v">4면 회전</em></div>
      <div class="row"><span data-t="s2">회전 속도</span><em data-t="s2v">보통</em></div>
@@ -393,7 +399,7 @@ intro:[["사진 슬라이드쇼","폴더째 선택, 동영상까지"],["디지�
 f1T:"폴더째 고르면 새 사진도 저절로",f1:["갤러리 폴더를 여러 개 통째로 선택하고, 새로 찍은 사진도 자동으로 포함","사진이 천천히 네 방향으로 움직이는 4면 회전 (속도 4단계)","페이드·슬라이드 전환과 랜덤 순서","동영상도 함께 재생, 소리 켜기·끄기와 최대 재생 시간","좌우로 밀어 이전·다음 사진"],
 c1:"여행 · 노을",c2:"여름 바다",c3:"도시의 밤",c4:"봄 · 벚꽃 (세로 사진)",
 f2T:"시계가 있는 액자, 거실의 새 주인공",f2:["두 가지 시계 스킨(2줄 · 한 줄)과 크기·글꼴·색상","12/24시간제, 날짜 표시, 나라별 시간대","화면이 꺼지지 않게 켜 둔 채 액자로","가족이 보낸 사진을 묻지 않고 바로 받아 액자에 추가"],
-f3T:"한글로 된 설정, 누구나 한눈에",f3:["모든 메뉴가 쉬운 한국어로","표시 방식·회전 속도·전환 효과를 버튼 하나로","시계 글꼴은 구글 폰트에서 골라 기기에 저장","부모님 댁 액자도 몇 번 터치로 설정 끝"],
+f3T:"쉬운 설정, 누구나 한눈에",f3:["한국어 · 日本語 · English 메뉴 지원","표시 방식·회전 속도·전환 효과를 버튼 하나로","시계 글꼴은 구글 폰트에서 골라 기기에 저장","부모님 댁 액자도 몇 번 터치로 설정 끝"],
 sTitle:"설정",s1:"표시 방식",s1v:"4면 회전",s2:"회전 속도",s2v:"보통",s3:"시계 스킨",s3v:"2줄",s4:"색상",s5:"시간 표시",s5v:"12시간제",s6:"나라 (시간대)",s6v:"대한민국",s7:"동영상 포함",s8:"묻지 않고 바로 받기",
 f4T:"세로 사진도 가로 화면에 편안하게",f4S:"가로로 세운 화면에 세로 사진이 나와도 얼굴이 잘리지 않게, 세 가지 방법 중 고를 수 있어요.",
 modes:[["그대로 꽉 채우기","화면을 가득 채우고 천천히 회전"],["잘림 줄이기","사진의 75% 이상이 항상 보이도록, 빈 곳은 흐린 배경"],["전체 보기 + 천천히 확대","사진 전체를 보여주며 부드럽게 확대"]],def:"기본",
@@ -411,7 +417,7 @@ intro:[["スライドショー","フォルダごと選択、動画も再生"],["
 f1T:"フォルダを選べば、新しい写真も自動で",f1:["ギャラリーのフォルダを丸ごと複数選択、新しく撮った写真も自動で追加","写真がゆっくり四方向に動く「4面パン」(速度4段階)","フェード・スライドの切り替えとランダム再生","動画も一緒に再生、音のオン/オフと最大再生時間","左右スワイプで前・次の写真へ"],
 c1:"旅行・夕焼け",c2:"夏の海",c3:"街の夜",c4:"春・桜(縦の写真)",
 f2T:"時計付きのフレームが、リビングの主役に",f2:["2種類の時計スキン(2行・1行)とサイズ・フォント・色","12/24時間表示、日付、国ごとのタイムゾーン","画面をつけたままフォトフレームとして","家族から届いた写真を確認なしで受け取り、すぐ表示"],
-f3T:"わかりやすい設定で、誰でもすぐに",f3:["表示方法・回転速度・切り替え効果をボタンひとつで","時計のフォントはGoogle Fontsから選んで端末に保存","実家のフレームも数タップで設定完了","※アプリのメニューは現在韓国語です"],
+f3T:"わかりやすい設定で、誰でもすぐに",f3:["日本語メニューに対応","表示方法・回転速度・切り替え効果をボタンひとつで","時計のフォントはGoogle Fontsから選んで端末に保存","実家のフレームも数タップで設定完了"],
 sTitle:"設定",s1:"表示方法",s1v:"4面パン",s2:"回転速度",s2v:"ふつう",s3:"時計スキン",s3v:"2行",s4:"色",s5:"時刻表示",s5v:"12時間",s6:"国(タイムゾーン)",s6v:"日本",s7:"動画を含める",s8:"確認せずに受信",
 f4T:"縦の写真も、横の画面で心地よく",f4S:"横向きの画面に縦の写真が出ても顔が切れないよう、3つの方法から選べます。",
 modes:[["そのまま全面表示","画面いっぱいに表示してゆっくりパン"],["切れを少なく","写真の75%以上を常に表示、余白はぼかし背景"],["全体表示 + ゆっくりズーム","写真全体を見せながらなめらかにズーム"]],def:"標準",
@@ -429,7 +435,7 @@ intro:[["Photo slideshow","Whole folders, videos too"],["Digital frame","Clock a
 f1T:"Pick a folder, new photos join on their own",f1:["Select several gallery folders at once; newly taken photos are added automatically","Four-way pan slowly glides across each photo (4 speeds)","Fade and slide transitions, shuffle order","Videos play too, with sound on or off and a maximum length","Swipe left or right for the previous or next photo"],
 c1:"Travel · sunset",c2:"Summer sea",c3:"City at night",c4:"Spring blossom (portrait)",
 f2T:"A frame with a clock, the new star of your living room",f2:["Two clock skins (two-line, one-line) with size, font and colour","12/24-hour time, date, and time zones by country","Stays awake as a frame on your shelf","Photos from family arrive automatically and join the show"],
-f3T:"Settings anyone can follow",f3:["Display mode, pan speed and transitions in one tap","Clock fonts from Google Fonts, saved on the device","Set up a frame for your parents in a few taps","The app menus are currently in Korean"],
+f3T:"Settings anyone can follow",f3:["Menus in English, Japanese and Korean","Display mode, pan speed and transitions in one tap","Clock fonts from Google Fonts, saved on the device","Set up a frame for your parents in a few taps"],
 sTitle:"Settings",s1:"Display mode",s1v:"Four-way pan",s2:"Pan speed",s2v:"Normal",s3:"Clock skin",s3v:"Two-line",s4:"Colour",s5:"Time format",s5v:"12-hour",s6:"Country (time zone)",s6v:"United States",s7:"Include videos",s8:"Accept without asking",
 f4T:"Portrait photos look right on a landscape screen",f4S:"When a tall photo meets a wide screen, choose how it is shown so faces never get cut off.",
 modes:[["Fill the screen","Fills the screen and pans slowly"],["Less cropping","Always shows at least 75% of the photo, with a soft blurred background"],["Show all + slow zoom","Shows the whole photo with a gentle zoom"]],def:"Default",
@@ -466,6 +472,14 @@ function set(l){
  $('intro').innerHTML=D.intro.map((x,i)=>'<a href="#'+ids[i]+'"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg></span><b>'+x[0]+'</b><span>'+x[1]+'</span></a>').join('');
  for(const k of ['f1','f2','f3','f5','pf','pp'])$(k).innerHTML=li(D[k]);
  $('modes').innerHTML=D.modes.map((m,i)=>'<div class="mode'+(i===1?' on':'')+'"><div class="scr">'+shot(i)+'</div><b>'+m[0]+(i===1?'<span class="badge">'+D.def+'</span>':'')+'</b><span>'+m[1]+'</span></div>').join('');
+ document.querySelectorAll('img[data-shot]').forEach(im=>{
+  const n=im.dataset.shot,src=['shots/'+n+'-'+l+'.png','shots/'+n+'.png'];let k=0;
+  im.classList.remove('ok');
+  im.onload=()=>im.classList.add('ok');
+  im.onerror=()=>{im.classList.remove('ok');if(++k<src.length)im.src=src[k];else im.removeAttribute('src')};
+  im.alt=D[n==='settings'?'m3':n==='frame'?'m2':'m1'];
+  im.src=src[0];
+ });
  clock();
  try{localStorage.setItem('psd-lang',l)}catch(e){}
 }
