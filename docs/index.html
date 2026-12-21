@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>픽쇼드롭 PicShowDrop</title>
+<meta name="claude:search" content="Promotional landing page for the PicShowDrop photo app, in Korean, Japanese and English. It shows the app's photo slideshow, digital photo frame, easy settings, portrait and landscape photo handling and Wi-Fi photo transfer with illustrated phone and frame mock-ups, and ends with download buttons. Deep indigo ground with sunset peach and coral, like an app store product site.">
+<meta name="description" content="픽쇼드롭: 휴대폰·태블릿을 디지털 액자로. 사진 슬라이드쇼, 시계, 가로·세로 사진 자동 맞춤, 와이파이로 사진 보내기.">
+<meta property="og:title" content="픽쇼드롭 PicShowDrop">
+<meta property="og:description" content="사진 슬라이드쇼 · 디지털 액자 · 쉬운 사진 보내기">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--ind:#25327e;--ind2:#1a2360;--deep:#11173f;
+--peach:#ffb38a;--coral:#ff7e8e;--cream:#fff4d6;
+--bg:light-dark(#ffffff,#0e1330);--soft:light-dark(#fff6ee,#161d47);
+--ink:light-dark(#151a3a,#eef0ff);--mute:light-dark(#4a5078,#b6bbe0);--line:light-dark(#e7e2f0,#2a3366)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+:lang(ja) body,html:lang(ja) body{font-family:"Noto Sans JP","Noto Sans KR",system-ui,sans-serif}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.2vw,44px)}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;margin-inline-end:auto}
+.brand img{width:34px;height:34px;border-radius:9px}
+.links{display:flex;gap:18px;font-size:15px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1}
+.lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;font-size:14px;font-weight:700;min-height:20px}
+.lang button[aria-pressed=true]{background:var(--peach);color:var(--deep)}
+.lang button:focus-visible,.btn:focus-visible,.arrows button:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+@media(max-width:760px){.links{display:none}}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#3a4bb0 0,var(--ind) 45%,var(--deep) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,58px)}
+.hero h1 span{display:block;color:var(--peach)}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:#dfe3ff;margin:20px 0 28px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;background:#fff;color:var(--deep);text-decoration:none;font-weight:700;min-height:52px}
+.btn svg{width:22px;height:22px}
+.btn small{display:block;font-size:12px;font-weight:400;opacity:.7;line-height:1.1}
+.btn b{display:block;line-height:1.2}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn[aria-disabled=true]{cursor:default}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:14px;color:#cdd3ff}
+.tags span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+/* device: tablet frame on stand */
+.stage{position:relative;padding-bottom:40px}
+.tablet{position:relative;aspect-ratio:16/10;background:#0b0f25;border-radius:28px;padding:16px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 2px #2c3570}
+.screen{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#000}
+.stand{position:absolute;left:50%;bottom:0;width:34%;height:52px;transform:translateX(-50%);background:linear-gradient(#cfd4ee,#9aa2cf);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-radius:0 0 10px 10px}
+.shadow{position:absolute;left:12%;right:12%;bottom:-8px;height:18px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(10px)}
+.slides>svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:fade 18s infinite}
+.slides>svg:nth-child(2){animation-delay:6s}.slides>svg:nth-child(3){animation-delay:12s}
+.slides>svg g.pan{animation:pan 6s ease-in-out infinite}
+@keyframes fade{0%{opacity:0}4%{opacity:1}33%{opacity:1}37%{opacity:0}100%{opacity:0}}
+@keyframes pan{0%{transform:scale(1.18) translate(-6%,-5%)}25%{transform:scale(1.18) translate(6%,-5%)}50%{transform:scale(1.18) translate(6%,5%)}75%{transform:scale(1.18) translate(-6%,5%)}100%{transform:scale(1.18) translate(-6%,-5%)}}
+.clock{position:absolute;left:5%;bottom:7%;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45);font-weight:700;line-height:1}
+.clock .t{font-size:clamp(30px,5vw,58px);font-weight:900;letter-spacing:.01em}
+.clock .d{font-size:clamp(12px,1.3vw,16px);margin-top:6px;opacity:.92}
+.phone-tag{position:absolute;right:-2%;top:56%;width:24%;aspect-ratio:9/19;background:#0b0f25;border-radius:22px;padding:6px;box-shadow:0 30px 50px -20px rgba(0,0,0,.7),inset 0 0 0 2px #2c3570;transform:rotate(6deg)}
+.phone-tag .screen{border-radius:16px;background:linear-gradient(#fff,#f2f0fa)}
+.send{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8%;color:var(--deep);font-size:clamp(9px,1vw,12px);font-weight:700;text-align:center}
+.send .ico{width:58%;aspect-ratio:1;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,126,142,.25)}
+.send .ico svg{width:50%;color:#fff}
+@media(max-width:520px){.phone-tag{display:none}}
+/* features */
+.intro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
+.intro a{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:var(--soft);text-decoration:none}
+.intro .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ind);color:var(--peach)}
+.intro .n svg{width:24px;height:24px}
+.intro b{font-size:16px}
+.intro span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.intro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.intro{grid-template-columns:1fr}}
+.sub{color:var(--mute);font-size:17px;margin-top:12px;max-width:40em}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.feat.rev .art{order:-1}
+.feat ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.feat li{display:flex;gap:12px;align-items:flex-start}
+.feat li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--coral)}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--coral);margin-bottom:10px}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat.rev .art{order:0}}
+.tint{background:var(--soft)}
+.dark{background:var(--deep);color:#fff}.dark .sub{color:#c9cef5}.dark .kicker{color:var(--peach)}
+/* slider gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:28px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/10;position:relative}
+.gal figure svg{width:100%;height:100%}
+.gal figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.arrows{display:flex;gap:10px;margin-top:14px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ind);color:#fff;font-size:20px;cursor:pointer}
+/* frame art */
+.frame{aspect-ratio:4/3;border-radius:14px;padding:5%;background:linear-gradient(135deg,#7a5a3c,#4b3523);box-shadow:0 30px 60px -28px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,255,255,.12)}
+.frame .mat{width:100%;height:100%;background:#f4efe6;padding:5%;border-radius:4px;box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+.frame .screen{border-radius:2px}
+.frame .clock .t{font-size:clamp(26px,4vw,46px)}
+/* settings mock */
+.phone{width:min(320px,82%);margin:0 auto;aspect-ratio:9/18.5;background:#0b0f25;border-radius:38px;padding:10px;box-shadow:0 40px 70px -30px rgba(0,0,0,.55),inset 0 0 0 2px #2c3570}
+.phone .screen{border-radius:30px;background:light-dark(#f7f6fb,#1a1f45);color:var(--ink);padding:14% 7% 7%;display:flex;flex-direction:column;gap:9px;font-size:13px}
+.phone .ttl{font-size:18px;font-weight:900;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:light-dark(#fff,#242a5a)}
+.row em{font-style:normal;color:var(--mute)}
+.sw{width:34px;height:20px;border-radius:999px;background:var(--coral);position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.chips{display:flex;gap:6px}.chips i{width:18px;height:18px;border-radius:50%}
+/* orientation */
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mode{display:flex;flex-direction:column;gap:10px}
+.mode .scr{aspect-ratio:16/10;border-radius:12px;overflow:hidden;position:relative;background:#0b0f25;box-shadow:inset 0 0 0 3px #2c3570}
+.mode .scr svg{position:absolute}
+.mode b{font-size:15px}.mode span{font-size:14px;color:var(--mute)}
+.mode.on .scr{box-shadow:inset 0 0 0 3px var(--coral)}
+.badge{display:inline-block;margin-inline-start:6px;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--coral);color:#fff;vertical-align:2px}
+@media(max-width:640px){.modes{grid-template-columns:1fr}}
+/* transfer */
+.net{position:relative;aspect-ratio:5/4;max-width:520px;margin:0 auto}
+.net svg{width:100%;height:100%}
+/* pro */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.plan{border-radius:22px;padding:26px;background:var(--soft)}
+.plan.pro{background:var(--ind);color:#fff}
+.plan h3{font-size:24px}
+.plan .p{color:var(--mute);margin-top:4px}.plan.pro .p{color:#cfd4ff}
+.plan ul{margin:18px 0 0;padding-inline-start:20px;display:grid;gap:8px}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+/* cta */
+.cta{background:linear-gradient(120deg,var(--peach),var(--coral));color:var(--deep);text-align:center}
+.cta img{width:96px;height:96px;border-radius:24px;margin:0 auto 18px;box-shadow:0 18px 40px -16px rgba(17,23,63,.6)}
+.cta .btns{justify-content:center;margin-top:26px}
+.cta .btn{background:var(--deep);color:#fff}
+.cta .note{margin-top:14px;font-size:14px;opacity:.8}
+footer{background:var(--deep);color:#aeb4dd;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;scroll-behavior:auto!important}.slides>svg:first-child{opacity:1}}
+</style>
+</head>
+<body>
+<!-- 사진 장면 (모든 그림에서 재사용) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#ff7e8e"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient>
+  <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b6b"/><stop offset="1" stop-color="#5b6fd6"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fc8"/><stop offset="1" stop-color="#1b4f93"/></linearGradient>
+  <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3ec"/><stop offset="1" stop-color="#fff6e8"/></linearGradient>
+  <symbol id="sunset" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">
+   <rect width="160" height="100" fill="url(#g1)"/>
+   <circle cx="104" cy="48" r="11" fill="#fff4d6"/>
+   <path d="M0 100 L0 68 L36 40 L62 62 L82 46 L118 72 L140 56 L160 66 L160 100Z" fill="#3c4fb8"/>
+   <path d="M0 100 L0 80 L30 64 L58 82 L86 70 L120 86 L160 76 L160 100Z" fill="#25327e"/>
+  </symbol>
+  <symbol id="beach" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">
+   <rect width="160" height="100" fill="url(#g2)"/>
+   <circle cx="36" cy="26" r="10" fill="#fff8d0"/>
+   <ellipse cx="110" cy="22" rx="18" ry="5" fill="#fff" opacity=".9"/><ellipse cx="124" cy="19" rx="10" ry="4" fill="#fff"/>
+   <rect y="52" width="160" height="30" fill="url(#sea)"/>
+   <path d="M0 78 Q40 70 80 76 T160 74 L160 100 L0 100Z" fill="#f3dcae"/>
+   <path d="M122 82 C124 66 126 58 132 50" stroke="#6b4a2e" stroke-width="2.4" fill="none"/>
+   <path d="M132 50 c-10 -2 -16 2 -20 6 M132 50 c8 -6 16 -4 20 0 M132 50 c-4 -8 -2 -12 4 -14 M132 50 c4 2 8 8 8 12" stroke="#2f8a57" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="night" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">
+   <rect width="160" height="100" fill="url(#g3)"/>
+   <circle cx="40" cy="22" r="8" fill="#fff4d6"/><circle cx="43" cy="20" r="7" fill="#25348a"/>
+   <g fill="#fff"><circle cx="80" cy="14" r=".8"/><circle cx="120" cy="24" r=".8"/><circle cx="140" cy="10" r="1"/><circle cx="100" cy="34" r=".6"/><circle cx="20" cy="40" r=".7"/></g>
+   <g fill="#0f1640"><rect x="10" y="58" width="16" height="42"/><rect x="28" y="46" width="14" height="54"/><rect x="46" y="64" width="20" height="36"/><rect x="70" y="40" width="12" height="60"/><rect x="86" y="54" width="18" height="46"/><rect x="108" y="36" width="14" height="64"/><rect x="126" y="60" width="22" height="40"/></g>
+   <g fill="#ffcf7a"><rect x="31" y="52" width="2" height="2"/><rect x="36" y="60" width="2" height="2"/><rect x="73" y="48" width="2" height="2"/><rect x="77" y="58" width="2" height="2"/><rect x="111" y="44" width="2" height="2"/><rect x="116" y="54" width="2" height="2"/><rect x="90" y="62" width="2" height="2"/><rect x="132" y="68" width="2" height="2"/></g>
+  </symbol>
+  <symbol id="blossom" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice">
+   <rect width="100" height="150" fill="url(#g4)"/>
+   <path d="M0 150 L0 118 Q50 108 100 120 L100 150Z" fill="#9fd39a"/>
+   <path d="M50 124 C50 100 48 86 52 70 M51 92 C40 84 34 78 30 70 M52 82 C62 76 68 70 72 62" stroke="#6b4a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <g fill="#ff9fb8"><circle cx="50" cy="56" r="22"/><circle cx="30" cy="64" r="14"/><circle cx="72" cy="58" r="15"/><circle cx="40" cy="42" r="13"/><circle cx="62" cy="40" r="12"/></g>
+   <g fill="#ffc6d4"><circle cx="44" cy="50" r="9"/><circle cx="64" cy="54" r="7"/><circle cx="30" cy="60" r="6"/></g>
+   <circle cx="56" cy="134" r="6" fill="#ff7e8e"/><rect x="53" y="138" width="6" height="12" rx="3" fill="#25327e"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header>
+ <nav aria-label="menu">
+  <a class="brand" href="#top"><img src="icon.png" alt=""><span data-t="name">픽쇼드롭</span></a>
+  <div class="links">
+   <a href="#slideshow" data-t="m1">슬라이드쇼</a>
+   <a href="#frame" data-t="m2">디지털 액자</a>
+   <a href="#orient" data-t="m4">가로·세로 사진</a>
+   <a href="#send" data-t="m5">사진 보내기</a>
+   <a href="#download" data-t="dl">다운로드</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+   <button type="button" id="l-ko" data-l="ko" aria-pressed="true">한국어</button>
+   <button type="button" id="l-ja" data-l="ja" aria-pressed="false">日本語</button>
+   <button type="button" id="l-en" data-l="en" aria-pressed="false">EN</button>
+  </div>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <h1><span data-t="h1a">잠든 휴대폰을</span><span data-t="h1b">추억 액자로</span></h1>
+   <p class="lead" data-t="lead">픽쇼드롭은 갤러리 사진을 아름다운 슬라이드쇼로 보여주고, 시계를 얹은 디지털 액자가 되고, 같은 와이파이의 기기끼리 사진을 바로 주고받는 앱입니다.</p>
+   <div class="btns">
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.pickshowdrop.app">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.8 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.7-.4.7-1.4 0-1.8z"/><path fill="#ea4335" d="M3.6 21.8 13.8 12l3.4 3.4-11.8 6.8c-.6.3-1.3.2-1.8-.4z"/><path fill="#4285f4" d="M3.6 2.2c.5-.6 1.2-.7 1.8-.4l11.8 6.8-3.4 3.4z"/></svg>
+     <span><small data-t="getit">다운로드</small><b>Google Play</b></span>
+    </a>
+    <a class="btn ghost ios" href="#download" aria-disabled="true">
+     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+     <span><small data-t="soon">출시 준비 중</small><b>App Store</b></span>
+    </a>
+   </div>
+   <div class="tags"><span>Android · iOS</span><span data-t="tag2">LocalSend 호환</span><span data-t="tag3">회원가입 없음</span></div>
+  </div>
+  <div class="stage" aria-label="slideshow preview">
+   <div class="tablet"><div class="screen">
+    <div class="slides">
+     <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><g class="pan" style="transform-origin:50% 50%"><use href="#sunset"/></g></svg>
+     <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><g class="pan" style="transform-origin:50% 50%"><use href="#beach"/></g></svg>
+     <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><g class="pan" style="transform-origin:50% 50%"><use href="#night"/></g></svg>
+    </div>
+    <div class="clock"><div class="t" id="ht">9:41</div><div class="d" id="hd"></div></div>
+   </div></div>
+   <div class="shadow"></div><div class="stand"></div>
+   <div class="phone-tag"><div class="screen"><div class="send">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+    <span data-t="sending">사진 3장 보내는 중</span>
+   </div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 data-t="whyT">픽쇼드롭이 좋은 다섯 가지</h2>
+  <p class="sub" data-t="whyS">설치하고 폴더만 고르면 끝. 복잡한 설정 없이 바로 액자가 됩니다.</p>
+  <div class="intro" id="intro"></div>
+ </div>
+</section>
+
+<section class="band tint" id="slideshow">
+ <div class="wrap">
+  <div class="feat">
+   <div>
+    <span class="kicker" data-t="m1">사진 슬라이드쇼</span>
+    <h2 data-t="f1T">폴더째 고르면 새 사진도 저절로</h2>
+    <ul id="f1"></ul>
+   </div>
+   <div class="art">
+    <div class="gal" id="gal" tabindex="0" aria-label="gallery">
+     <figure><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#sunset"/></svg><figcaption data-t="c1">여행 · 노을</figcaption></figure>
+     <figure><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#beach"/></svg><figcaption data-t="c2">여름 바다</figcaption></figure>
+     <figure><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#night"/></svg><figcaption data-t="c3">도시의 밤</figcaption></figure>
+     <figure style="background:#fff6e8"><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#fff0f3"/><svg x="50" y="0" width="60" height="100" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><use href="#blossom"/></svg></svg><figcaption data-t="c4">봄 · 벚꽃 (세로 사진)</figcaption></figure>
+    </div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="frame">
+ <div class="wrap">
+  <div class="feat rev">
+   <div>
+    <span class="kicker" data-t="m2">디지털 액자</span>
+    <h2 data-t="f2T">시계가 있는 액자, 거실의 새 주인공</h2>
+    <ul id="f2"></ul>
+   </div>
+   <div class="art">
+    <div class="frame"><div class="mat"><div class="screen">
+     <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><use href="#beach"/></svg>
+     <div class="clock" style="left:auto;right:6%;text-align:end"><div class="t" id="ft">9:41</div><div class="d" id="fd"></div></div>
+    </div></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="settings">
+ <div class="wrap">
+  <div class="feat">
+   <div>
+    <span class="kicker" data-t="m3">쉬운 설정</span>
+    <h2 data-t="f3T">한글로 된 설정, 누구나 한눈에</h2>
+    <ul id="f3"></ul>
+   </div>
+   <div class="art">
+    <div class="phone"><div class="screen">
+     <div class="ttl" data-t="sTitle">설정</div>
+     <div class="row"><span data-t="s1">표시 방식</span><em data-t="s1v">4면 회전</em></div>
+     <div class="row"><span data-t="s2">회전 속도</span><em data-t="s2v">보통</em></div>
+     <div class="row"><span data-t="s3">시계 스킨</span><em data-t="s3v">2줄</em></div>
+     <div class="row"><span data-t="s4">색상</span><span class="chips"><i style="background:#fff;box-shadow:0 0 0 2px var(--coral)"></i><i style="background:#ffb38a"></i><i style="background:#25327e"></i></span></div>
+     <div class="row"><span data-t="s5">시간 표시</span><em data-t="s5v">12시간제</em></div>
+     <div class="row"><span data-t="s6">나라 (시간대)</span><em data-t="s6v">대한민국</em></div>
+     <div class="row"><span data-t="s7">동영상 포함</span><span class="sw"></span></div>
+     <div class="row"><span data-t="s8">묻지 않고 바로 받기</span><span class="sw"></span></div>
+    </div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="orient">
+ <div class="wrap">
+  <span class="kicker" data-t="m4">가로·세로 사진</span>
+  <h2 data-t="f4T">세로 사진도 가로 화면에 편안하게</h2>
+  <p class="sub" data-t="f4S">가로로 세운 화면에 세로 사진이 나와도 얼굴이 잘리지 않게, 세 가지 방법 중 고를 수 있어요.</p>
+  <div class="modes" id="modes" style="margin-top:32px"></div>
+ </div>
+</section>
+
+<section class="band" id="send">
+ <div class="wrap">
+  <div class="feat rev">
+   <div>
+    <span class="kicker" data-t="m5">사진 보내기·받기</span>
+    <h2 data-t="f5T">케이블 없이, 와이파이로 바로</h2>
+    <ul id="f5"></ul>
+   </div>
+   <div class="art net">
+    <svg viewBox="0 0 500 400" role="img" aria-label="Wi-Fi transfer">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7e8e"/></marker></defs>
+     <g fill="none" stroke="#ff7e8e" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#ar)">
+      <path d="M128 250 Q190 170 240 120"/><path d="M380 230 Q330 170 280 128"/><path d="M150 300 Q250 340 340 300"/>
+     </g>
+     <g transform="translate(250 92)"><circle r="44" fill="#25327e"/><g fill="none" stroke="#ffb38a" stroke-width="6" stroke-linecap="round"><path d="M-22 -4a32 32 0 0 1 44 0"/><path d="M-13 6a19 19 0 0 1 26 0"/></g><circle cy="16" r="5" fill="#ffb38a"/></g>
+     <g transform="translate(60 210)"><rect width="78" height="150" rx="16" fill="#11173f"/><rect x="6" y="8" width="66" height="134" rx="11" fill="#fff"/><svg x="10" y="20" width="58" height="40" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#sunset"/></svg><svg x="10" y="64" width="28" height="28" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#beach"/></svg><svg x="40" y="64" width="28" height="28" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#night"/></svg></g>
+     <g transform="translate(340 190)"><rect width="140" height="96" rx="8" fill="#11173f"/><rect x="6" y="6" width="128" height="84" rx="4" fill="#000"/><svg x="6" y="6" width="128" height="84" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#sunset"/></svg><path d="M-12 96 H152 L160 108 H-20Z" fill="#9aa2cf"/></g>
+     <g transform="translate(345 300) rotate(-90)" ><rect x="-30" y="0" width="60" height="96" rx="10" fill="#11173f" transform="rotate(90) translate(0 -96)"/></g>
+     <g font-family="Noto Sans KR,Noto Sans JP,sans-serif" font-weight="700" font-size="17" fill="currentColor" text-anchor="middle">
+      <text x="99" y="390" data-t="n1">내 휴대폰</text><text x="410" y="320" data-t="n2">PC · 노트북</text><text x="250" y="170" data-t="n3">같은 와이파이</text>
+     </g>
+    </svg>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="pro">
+ <div class="wrap">
+  <h2 data-t="pT">무료로 시작, 마음에 들면 Pro</h2>
+  <p class="sub" data-t="pS">시계·표시 방식·동영상·보내기/받기는 무료에서도 모두 쓸 수 있어요. Pro는 한 번 구매로 평생 사용합니다.</p>
+  <div class="plans">
+   <div class="plan"><h3 data-t="fr">무료</h3><p class="p" data-t="frP">모든 기능 체험</p><ul id="pf"></ul></div>
+   <div class="plan pro"><h3>Pro</h3><p class="p" data-t="prP">한 번 구매 · 평생 사용</p><ul id="pp"></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band cta" id="download">
+ <div class="wrap">
+  <img src="icon.png" alt="">
+  <h2 data-t="cT">오늘 저녁, 휴대폰을 액자로 세워 보세요</h2>
+  <div class="btns">
+   <a class="btn" href="https://play.google.com/store/apps/details?id=com.pickshowdrop.app"><span><small data-t="getit">다운로드</small><b>Google Play</b></span></a>
+   <a class="btn" href="#download" aria-disabled="true"><span><small data-t="soon">출시 준비 중</small><b>App Store</b></span></a>
+  </div>
+  <p class="note" data-t="cN">LocalSend 앱(윈도우·맥·리눅스·아이폰·안드로이드)과도 사진을 주고받을 수 있어요.</p>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 PicShowDrop</span><span data-t="foot">문의와 제안은 언제든 환영합니다.</span></div></footer>
+
+<script>
+{
+const T={
+ko:{name:"픽쇼드롭",m1:"사진 슬라이드쇼",m2:"디지털 액자",m3:"쉬운 설정",m4:"가로·세로 사진",m5:"사진 보내기",dl:"다운로드",
+h1a:"잠든 휴대폰을",h1b:"추억 액자로",lead:"픽쇼드롭은 갤러리 사진을 아름다운 슬라이드쇼로 보여주고, 시계를 얹은 디지털 액자가 되고, 같은 와이파이의 기기끼리 사진을 바로 주고받는 앱입니다.",
+getit:"다운로드",soon:"출시 준비 중",tag2:"LocalSend 호환",tag3:"회원가입 없음",sending:"사진 3장 보내는 중",
+whyT:"픽쇼드롭이 좋은 다섯 가지",whyS:"설치하고 폴더만 고르면 끝. 복잡한 설정 없이 바로 액자가 됩니다.",
+intro:[["사진 슬라이드쇼","폴더째 선택, 동영상까지"],["디지털 액자","시계·날짜를 얹어 항상 켜 두기"],["쉬운 설정","한글 메뉴로 한눈에"],["가로·세로 사진","잘림 없이 편안하게"],["사진 보내기","와이파이로 바로 전송"]],
+f1T:"폴더째 고르면 새 사진도 저절로",f1:["갤러리 폴더를 여러 개 통째로 선택하고, 새로 찍은 사진도 자동으로 포함","사진이 천천히 네 방향으로 움직이는 4면 회전 (속도 4단계)","페이드·슬라이드 전환과 랜덤 순서","동영상도 함께 재생, 소리 켜기·끄기와 최대 재생 시간","좌우로 밀어 이전·다음 사진"],
+c1:"여행 · 노을",c2:"여름 바다",c3:"도시의 밤",c4:"봄 · 벚꽃 (세로 사진)",
+f2T:"시계가 있는 액자, 거실의 새 주인공",f2:["두 가지 시계 스킨(2줄 · 한 줄)과 크기·글꼴·색상","12/24시간제, 날짜 표시, 나라별 시간대","화면이 꺼지지 않게 켜 둔 채 액자로","가족이 보낸 사진을 묻지 않고 바로 받아 액자에 추가"],
+f3T:"한글로 된 설정, 누구나 한눈에",f3:["모든 메뉴가 쉬운 한국어로","표시 방식·회전 속도·전환 효과를 버튼 하나로","시계 글꼴은 구글 폰트에서 골라 기기에 저장","부모님 댁 액자도 몇 번 터치로 설정 끝"],
+sTitle:"설정",s1:"표시 방식",s1v:"4면 회전",s2:"회전 속도",s2v:"보통",s3:"시계 스킨",s3v:"2줄",s4:"색상",s5:"시간 표시",s5v:"12시간제",s6:"나라 (시간대)",s6v:"대한민국",s7:"동영상 포함",s8:"묻지 않고 바로 받기",
+f4T:"세로 사진도 가로 화면에 편안하게",f4S:"가로로 세운 화면에 세로 사진이 나와도 얼굴이 잘리지 않게, 세 가지 방법 중 고를 수 있어요.",
+modes:[["그대로 꽉 채우기","화면을 가득 채우고 천천히 회전"],["잘림 줄이기","사진의 75% 이상이 항상 보이도록, 빈 곳은 흐린 배경"],["전체 보기 + 천천히 확대","사진 전체를 보여주며 부드럽게 확대"]],def:"기본",
+f5T:"케이블 없이, 와이파이로 바로",f5:["같은 와이파이의 기기끼리 사진·동영상을 바로 전송","LocalSend 호환: 윈도우·맥·리눅스·아이폰·안드로이드와 주고받기","받은 사진은 갤러리의 PicShowDrop 앨범에 저장","슬라이드쇼 중에도 받을 준비, PIN으로 안전하게"],
+n1:"내 휴대폰",n2:"PC · 노트북",n3:"같은 와이파이",
+pT:"무료로 시작, 마음에 들면 Pro",pS:"시계·표시 방식·동영상·보내기/받기는 무료에서도 모두 쓸 수 있어요. Pro는 한 번 구매로 평생 사용합니다.",
+fr:"무료",frP:"모든 기능 체험",prP:"한 번 구매 · 평생 사용",pf:["슬라이드쇼 최대 200장 (랜덤이면 매번 다른 200장)","10분마다 1분 흐리게 보기","시계·표시 방식·동영상·보내기/받기 모두 사용"],pp:["사진 수 무제한","항상 선명하게","광고 없음","구매 기록은 구글 플레이 / 애플 ID에 남아 복원 가능"],
+cT:"오늘 저녁, 휴대폰을 액자로 세워 보세요",cN:"LocalSend 앱(윈도우·맥·리눅스·아이폰·안드로이드)과도 사진을 주고받을 수 있어요.",foot:"문의와 제안은 언제든 환영합니다.",
+loc:"ko-KR",title:"픽쇼드롭 PicShowDrop"},
+ja:{name:"ピクショードロップ",m1:"スライドショー",m2:"デジタルフォトフレーム",m3:"かんたん設定",m4:"縦・横の写真",m5:"写真を送る",dl:"ダウンロード",
+h1a:"眠っているスマホを",h1b:"思い出のフォトフレームに",lead:"ピクショードロップは、ギャラリーの写真を美しいスライドショーで映し、時計付きのデジタルフォトフレームになり、同じWi-Fiの端末どうしで写真をすぐにやり取りできるアプリです。",
+getit:"ダウンロード",soon:"近日公開",tag2:"LocalSend 互換",tag3:"会員登録なし",sending:"写真を3枚送信中",
+whyT:"ピクショードロップの5つの魅力",whyS:"インストールしてフォルダを選ぶだけ。難しい設定なしで、すぐにフォトフレームに。",
+intro:[["スライドショー","フォルダごと選択、動画も再生"],["フォトフレーム","時計と日付を重ねて常時表示"],["かんたん設定","わかりやすいメニュー"],["縦・横の写真","切れずに心地よく表示"],["写真を送る","Wi-Fiですぐに転送"]],
+f1T:"フォルダを選べば、新しい写真も自動で",f1:["ギャラリーのフォルダを丸ごと複数選択、新しく撮った写真も自動で追加","写真がゆっくり四方向に動く「4面パン」(速度4段階)","フェード・スライドの切り替えとランダム再生","動画も一緒に再生、音のオン/オフと最大再生時間","左右スワイプで前・次の写真へ"],
+c1:"旅行・夕焼け",c2:"夏の海",c3:"街の夜",c4:"春・桜(縦の写真)",
+f2T:"時計付きのフレームが、リビングの主役に",f2:["2種類の時計スキン(2行・1行)とサイズ・フォント・色","12/24時間表示、日付、国ごとのタイムゾーン","画面をつけたままフォトフレームとして","家族から届いた写真を確認なしで受け取り、すぐ表示"],
+f3T:"わかりやすい設定で、誰でもすぐに",f3:["表示方法・回転速度・切り替え効果をボタンひとつで","時計のフォントはGoogle Fontsから選んで端末に保存","実家のフレームも数タップで設定完了","※アプリのメニューは現在韓国語です"],
+sTitle:"設定",s1:"表示方法",s1v:"4面パン",s2:"回転速度",s2v:"ふつう",s3:"時計スキン",s3v:"2行",s4:"色",s5:"時刻表示",s5v:"12時間",s6:"国(タイムゾーン)",s6v:"日本",s7:"動画を含める",s8:"確認せずに受信",
+f4T:"縦の写真も、横の画面で心地よく",f4S:"横向きの画面に縦の写真が出ても顔が切れないよう、3つの方法から選べます。",
+modes:[["そのまま全面表示","画面いっぱいに表示してゆっくりパン"],["切れを少なく","写真の75%以上を常に表示、余白はぼかし背景"],["全体表示 + ゆっくりズーム","写真全体を見せながらなめらかにズーム"]],def:"標準",
+f5T:"ケーブル不要、Wi-Fiですぐに",f5:["同じWi-Fiの端末どうしで写真・動画をすぐに転送","LocalSend互換:Windows・Mac・Linux・iPhone・Androidとやり取り","受け取った写真はギャラリーの「PicShowDrop」アルバムに保存","スライドショー中も受信待機、PINで安心"],
+n1:"自分のスマホ",n2:"PC・ノートPC",n3:"同じWi-Fi",
+pT:"無料で始めて、気に入ったらPro",pS:"時計・表示方法・動画・送受信は無料版でもすべて使えます。Proは一度の購入でずっと使えます。",
+fr:"無料",frP:"すべての機能をお試し",prP:"買い切り・永久ライセンス",pf:["スライドショーは最大200枚(ランダムなら毎回違う200枚)","10分ごとに1分間ぼかし表示","時計・表示方法・動画・送受信はすべて利用可"],pp:["写真の枚数無制限","いつでもくっきり","広告なし","購入履歴はGoogle Play / Apple IDに残り、復元可能"],
+cT:"今夜、スマホをフォトフレームにしてみませんか",cN:"LocalSendアプリ(Windows・Mac・Linux・iPhone・Android)とも写真をやり取りできます。",foot:"お問い合わせ・ご提案をお待ちしています。",
+loc:"ja-JP",title:"ピクショードロップ PicShowDrop"},
+en:{name:"PicShowDrop",m1:"Slideshow",m2:"Digital frame",m3:"Easy settings",m4:"Portrait & landscape",m5:"Send photos",dl:"Download",
+h1a:"Turn a sleeping phone",h1b:"into a photo frame",lead:"PicShowDrop plays your gallery as a beautiful slideshow, becomes a digital photo frame with a clock, and sends photos straight between devices on the same Wi-Fi.",
+getit:"Get it on",soon:"Coming soon",tag2:"Works with LocalSend",tag3:"No sign-up",sending:"Sending 3 photos",
+whyT:"Five reasons to love PicShowDrop",whyS:"Install it, pick your folders, done. No complicated setup before your frame is running.",
+intro:[["Photo slideshow","Whole folders, videos too"],["Digital frame","Clock and date, always on"],["Easy settings","Clear, simple menus"],["Portrait & landscape","No awkward cropping"],["Send photos","Straight over Wi-Fi"]],
+f1T:"Pick a folder, new photos join on their own",f1:["Select several gallery folders at once; newly taken photos are added automatically","Four-way pan slowly glides across each photo (4 speeds)","Fade and slide transitions, shuffle order","Videos play too, with sound on or off and a maximum length","Swipe left or right for the previous or next photo"],
+c1:"Travel · sunset",c2:"Summer sea",c3:"City at night",c4:"Spring blossom (portrait)",
+f2T:"A frame with a clock, the new star of your living room",f2:["Two clock skins (two-line, one-line) with size, font and colour","12/24-hour time, date, and time zones by country","Stays awake as a frame on your shelf","Photos from family arrive automatically and join the show"],
+f3T:"Settings anyone can follow",f3:["Display mode, pan speed and transitions in one tap","Clock fonts from Google Fonts, saved on the device","Set up a frame for your parents in a few taps","The app menus are currently in Korean"],
+sTitle:"Settings",s1:"Display mode",s1v:"Four-way pan",s2:"Pan speed",s2v:"Normal",s3:"Clock skin",s3v:"Two-line",s4:"Colour",s5:"Time format",s5v:"12-hour",s6:"Country (time zone)",s6v:"United States",s7:"Include videos",s8:"Accept without asking",
+f4T:"Portrait photos look right on a landscape screen",f4S:"When a tall photo meets a wide screen, choose how it is shown so faces never get cut off.",
+modes:[["Fill the screen","Fills the screen and pans slowly"],["Less cropping","Always shows at least 75% of the photo, with a soft blurred background"],["Show all + slow zoom","Shows the whole photo with a gentle zoom"]],def:"Default",
+f5T:"No cables, straight over Wi-Fi",f5:["Send photos and videos between devices on the same Wi-Fi","Works with LocalSend on Windows, Mac, Linux, iPhone and Android","Received photos are saved to the PicShowDrop album in your gallery","Ready to receive even during a slideshow, protected by PIN"],
+n1:"My phone",n2:"PC · laptop",n3:"Same Wi-Fi",
+pT:"Start free, go Pro when you love it",pS:"Clock, display modes, videos and sending are all included in the free version. Pro is a one-time purchase, yours for life.",
+fr:"Free",frP:"Try every feature",prP:"One-time purchase · lifetime",pf:["Slideshow of up to 200 photos (a different 200 each time on shuffle)","Soft blur for 1 minute every 10 minutes","Clock, display modes, videos and sending all included"],pp:["Unlimited photos","Always sharp","No ads","Purchase is tied to your Google Play / Apple ID and can be restored"],
+cT:"Stand your phone up as a frame tonight",cN:"Also sends and receives with the LocalSend app on Windows, Mac, Linux, iPhone and Android.",foot:"Questions and ideas are always welcome.",
+loc:"en-US",title:"PicShowDrop"}
+};
+const icons=['<path d="M4 6h16v12H4z M8 14l3-3 3 3 2-2 3 3"/>','<path d="M3 4h18v14H3z M8 22h8 M12 18v4"/>','<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3"/>','<path d="M3 7h12v10H3z M17 4h4v16h-4z"/>','<path d="M12 19V5 M5 12l7-7 7 7"/>'];
+const ids=['slideshow','frame','settings','orient','send'];
+const $=i=>document.getElementById(i);
+const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+const shot=(k)=>{ // k: 0 fill, 1 limited, 2 show all
+ const p='<svg x="0" y="0" width="100%" height="100%" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid ';
+ if(k===0) return '<svg width="100%" height="100%" viewBox="0 0 160 100"><svg width="160" height="100" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><use href="#blossom"/></svg></svg>';
+ if(k===1) return '<svg width="100%" height="100%" viewBox="0 0 160 100"><g opacity=".55"><svg width="160" height="100" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><use href="#blossom"/></svg></g><rect width="160" height="100" fill="#11173f" opacity=".35"/><svg x="34" y="0" width="92" height="100" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><use href="#blossom"/></svg></svg>';
+ return '<svg width="100%" height="100%" viewBox="0 0 160 100"><rect width="160" height="100" fill="#11173f"/><svg x="47" y="0" width="66" height="100" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid meet"><use href="#blossom"/></svg></svg>';
+};
+let cur='ko';
+function clock(){
+ const d=new Date(),L=T[cur].loc;
+ const t=d.toLocaleTimeString(L,{hour:'numeric',minute:'2-digit'});
+ const ds=d.toLocaleDateString(L,{month:'long',day:'numeric',weekday:'long'});
+ for(const i of ['ht','ft'])$(i).textContent=t;
+ for(const i of ['hd','fd'])$(i).textContent=ds;
+}
+function set(l){
+ if(!T[l])l='ko';cur=l;const D=T[l];
+ document.documentElement.lang=l;document.title=D.title;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=D[e.dataset.t];if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('intro').innerHTML=D.intro.map((x,i)=>'<a href="#'+ids[i]+'"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg></span><b>'+x[0]+'</b><span>'+x[1]+'</span></a>').join('');
+ for(const k of ['f1','f2','f3','f5','pf','pp'])$(k).innerHTML=li(D[k]);
+ $('modes').innerHTML=D.modes.map((m,i)=>'<div class="mode'+(i===1?' on':'')+'"><div class="scr">'+shot(i)+'</div><b>'+m[0]+(i===1?'<span class="badge">'+D.def+'</span>':'')+'</b><span>'+m[1]+'</span></div>').join('');
+ clock();
+ try{localStorage.setItem('psd-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{set(b.dataset.l);history.replaceState(null,'','#'+b.dataset.l)}));
+document.querySelectorAll('[aria-disabled=true]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const gal=$('gal');
+const step=dir=>gal.scrollBy({left:dir*gal.querySelector('figure').clientWidth,behavior:'smooth'});
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let saved=null;try{saved=localStorage.getItem('psd-lang')}catch(e){}
+const h=location.hash.slice(1);
+const nav=(navigator.language||'ko').slice(0,2);
+set(T[h]?h:saved||(T[nav]?nav:'ko'));
+addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(T[x])set(x)});
+setInterval(clock,30000);
+}
+</script>
+</body>
+</html>
