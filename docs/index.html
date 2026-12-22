@@ -85,13 +85,13 @@ nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padd
 .send .ico svg{width:50%;color:#fff}
 @media(max-width:520px){.phone-tag{display:none}}
 /* features */
-.intro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
+.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
 .intro a{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:var(--soft);text-decoration:none}
 .intro .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ind);color:var(--peach)}
 .intro .n svg{width:24px;height:24px}
 .intro b{font-size:16px}
 .intro span{font-size:14px;color:var(--mute)}
-@media(max-width:900px){.intro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.intro{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.intro{grid-template-columns:1fr}}
 .sub{color:var(--mute);font-size:17px;margin-top:12px;max-width:40em}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -136,6 +136,20 @@ nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padd
 /* transfer */
 .net{position:relative;aspect-ratio:5/4;max-width:520px;margin:0 auto}
 .net svg{width:100%;height:100%}
+/* photo drop */
+.dropwrap{position:relative;padding:4%;border-radius:22px;background:#0b0f25;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 2px #2c3570}
+.dscr{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#000}
+.dscr>svg{position:absolute;inset:0;width:100%;height:100%}
+.dscr .newpic{clip-path:circle(0% at 50% 56%);animation:reveal 7s infinite}
+.dscr .dot{position:absolute;left:50%;top:56%;width:7%;aspect-ratio:3/4;margin:-5% 0 0 -3.5%;background:radial-gradient(circle at 35% 60%,#fff 0 12%,#bfe6ff 13%,#5aa9ff 70%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;clip-path:polygon(50% 0,100% 62%,92% 88%,50% 100%,8% 88%,0 62%);animation:fall 7s infinite}
+.dscr .ring{position:absolute;left:50%;top:56%;width:20%;aspect-ratio:1;margin:-10% 0 0 -10%;border-radius:50%;border:3px solid rgba(255,255,255,.9);opacity:0;animation:ring 7s infinite}
+.dscr .ring.b{animation-delay:.25s}
+.dscr .from{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:999px;background:rgba(17,23,63,.72);color:#fff;font-size:clamp(12px,1.4vw,15px);font-weight:700;opacity:0;animation:cap 7s infinite}
+@keyframes fall{0%{transform:translateY(-900%);opacity:0}5%{opacity:1}26%{transform:translateY(0);opacity:1}29%{transform:translateY(0) scale(.4);opacity:0}100%{opacity:0;transform:translateY(-900%)}}
+@keyframes ring{0%,27%{transform:scale(.2);opacity:0}29%{opacity:.9}48%{transform:scale(3.2);opacity:0}100%{opacity:0}}
+@keyframes reveal{0%,27%{clip-path:circle(0% at 50% 56%)}52%,90%{clip-path:circle(75% at 50% 56%);opacity:1}97%{clip-path:circle(75% at 50% 56%);opacity:0}100%{clip-path:circle(0% at 50% 56%);opacity:0}}
+@keyframes cap{0%,48%{opacity:0}54%,90%{opacity:1}96%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.dscr .newpic{clip-path:none}.dscr .from{opacity:1}.dscr .dot,.dscr .ring{display:none}}
 /* pro */
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
 .plan{border-radius:22px;padding:26px;background:var(--soft)}
@@ -205,6 +219,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
    <a href="#frame" data-t="m2">디지털 액자</a>
    <a href="#orient" data-t="m4">가로·세로 사진</a>
    <a href="#send" data-t="m5">사진 보내기</a>
+   <a href="#drop" data-t="m6">사진 드롭</a>
    <a href="#download" data-t="dl">다운로드</a>
   </div>
   <div class="lang" role="group" aria-label="Language">
@@ -254,7 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <section class="band">
  <div class="wrap">
-  <h2 data-t="whyT">픽쇼드롭이 좋은 다섯 가지</h2>
+  <h2 data-t="whyT">픽쇼드롭이 좋은 여섯 가지</h2>
   <p class="sub" data-t="whyS">설치하고 폴더만 고르면 끝. 복잡한 설정 없이 바로 액자가 됩니다.</p>
   <div class="intro" id="intro"></div>
  </div>
@@ -362,6 +377,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
  </div>
 </section>
 
+<section class="band dark" id="drop">
+ <div class="wrap">
+  <div class="feat">
+   <div>
+    <span class="kicker" data-t="m6">사진 드롭</span>
+    <h2 data-t="f6T">사진이 물방울처럼 톡, 액자에 떨어져요</h2>
+    <ul id="f6"></ul>
+   </div>
+   <div class="art">
+    <div class="dropwrap"><div class="dscr" aria-label="photo drop">
+     <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#night"/></svg>
+     <svg class="newpic" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#beach"/></svg>
+     <i class="ring"></i><i class="ring b"></i><i class="dot"></i>
+     <span class="from" data-t="from">엄마 폰에서 보냄 · 1/3</span>
+    </div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band tint" id="pro">
  <div class="wrap">
   <h2 data-t="pT">무료로 시작, 마음에 들면 Pro</h2>
@@ -391,11 +426,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <script>
 {
 const T={
-ko:{name:"픽쇼드롭",m1:"사진 슬라이드쇼",m2:"디지털 액자",m3:"쉬운 설정",m4:"가로·세로 사진",m5:"사진 보내기",dl:"다운로드",
+ko:{name:"픽쇼드롭",m1:"사진 슬라이드쇼",m2:"디지털 액자",m3:"쉬운 설정",m4:"가로·세로 사진",m5:"사진 보내기",m6:"사진 드롭",dl:"다운로드",
 h1a:"잠든 휴대폰을",h1b:"추억 액자로",lead:"픽쇼드롭은 갤러리 사진을 아름다운 슬라이드쇼로 보여주고, 시계를 얹은 디지털 액자가 되고, 같은 와이파이의 기기끼리 사진을 바로 주고받는 앱입니다.",
 getit:"다운로드",soon:"출시 준비 중",tag2:"LocalSend 호환",tag3:"회원가입 없음",sending:"사진 3장 보내는 중",
-whyT:"픽쇼드롭이 좋은 다섯 가지",whyS:"설치하고 폴더만 고르면 끝. 복잡한 설정 없이 바로 액자가 됩니다.",
-intro:[["사진 슬라이드쇼","폴더째 선택, 동영상까지"],["디지털 액자","시계·날짜를 얹어 항상 켜 두기"],["쉬운 설정","한글 메뉴로 한눈에"],["가로·세로 사진","잘림 없이 편안하게"],["사진 보내기","와이파이로 바로 전송"]],
+whyT:"픽쇼드롭이 좋은 여섯 가지",whyS:"설치하고 폴더만 고르면 끝. 복잡한 설정 없이 바로 액자가 됩니다.",
+intro:[["사진 슬라이드쇼","폴더째 선택, 동영상까지"],["디지털 액자","시계·날짜를 얹어 항상 켜 두기"],["쉬운 설정","한글 메뉴로 한눈에"],["가로·세로 사진","잘림 없이 편안하게"],["사진 보내기","와이파이로 바로 전송"],["사진 드롭","물방울과 함께 바로 액자에"]],
 f1T:"폴더째 고르면 새 사진도 저절로",f1:["갤러리 폴더를 여러 개 통째로 선택하고, 새로 찍은 사진도 자동으로 포함","사진이 천천히 네 방향으로 움직이는 4면 회전 (속도 4단계)","페이드·슬라이드 전환과 랜덤 순서","동영상도 함께 재생, 소리 켜기·끄기와 최대 재생 시간","좌우로 밀어 이전·다음 사진"],
 c1:"여행 · 노을",c2:"여름 바다",c3:"도시의 밤",c4:"봄 · 벚꽃 (세로 사진)",
 f2T:"시계가 있는 액자, 거실의 새 주인공",f2:["두 가지 시계 스킨(2줄 · 한 줄)과 크기·글꼴·색상","12/24시간제, 날짜 표시, 나라별 시간대","화면이 꺼지지 않게 켜 둔 채 액자로","가족이 보낸 사진을 묻지 않고 바로 받아 액자에 추가"],
@@ -404,16 +439,17 @@ sTitle:"설정",s1:"표시 방식",s1v:"4면 회전",s2:"회전 속도",s2v:"보
 f4T:"세로 사진도 가로 화면에 편안하게",f4S:"가로로 세운 화면에 세로 사진이 나와도 얼굴이 잘리지 않게, 세 가지 방법 중 고를 수 있어요.",
 modes:[["그대로 꽉 채우기","화면을 가득 채우고 천천히 회전"],["잘림 줄이기","사진의 75% 이상이 항상 보이도록, 빈 곳은 흐린 배경"],["전체 보기 + 천천히 확대","사진 전체를 보여주며 부드럽게 확대"]],def:"기본",
 f5T:"케이블 없이, 와이파이로 바로",f5:["같은 와이파이의 기기끼리 사진·동영상을 바로 전송","LocalSend 호환: 윈도우·맥·리눅스·아이폰·안드로이드와 주고받기","받은 사진은 갤러리의 PicShowDrop 앨범에 저장","슬라이드쇼 중에도 받을 준비, PIN으로 안전하게"],
+f6T:"사진이 물방울처럼 톡, 액자에 떨어져요",f6:["폰에서 보내면 액자 위로 물방울이 떨어져 퍼지며 받은 사진이 바로 나타나요","누가 보냈는지, 몇 번째 사진인지 함께 보여줘요","여러 장이면 받은 사진을 모두 먼저 보여준 뒤 원래 슬라이드쇼로 돌아가요","액자에서 \"묻지 않고 바로 받기\"를 켜 두면 손대지 않아도 돼요"],from:"엄마 폰에서 보냄 · 1/3",
 n1:"내 휴대폰",n2:"PC · 노트북",n3:"같은 와이파이",
 pT:"무료로 시작, 마음에 들면 Pro",pS:"시계·표시 방식·동영상·보내기/받기는 무료에서도 모두 쓸 수 있어요. Pro는 한 번 구매로 평생 사용합니다.",
 fr:"무료",frP:"모든 기능 체험",prP:"한 번 구매 · 평생 사용",pf:["슬라이드쇼 최대 200장 (랜덤이면 매번 다른 200장)","10분마다 1분 흐리게 보기","시계·표시 방식·동영상·보내기/받기 모두 사용"],pp:["사진 수 무제한","항상 선명하게","광고 없음","구매 기록은 구글 플레이 / 애플 ID에 남아 복원 가능"],
 cT:"오늘 저녁, 휴대폰을 액자로 세워 보세요",cN:"LocalSend 앱(윈도우·맥·리눅스·아이폰·안드로이드)과도 사진을 주고받을 수 있어요.",foot:"문의와 제안은 언제든 환영합니다.",
 loc:"ko-KR",title:"픽쇼드롭 PicShowDrop"},
-ja:{name:"ピクショードロップ",m1:"スライドショー",m2:"デジタルフォトフレーム",m3:"かんたん設定",m4:"縦・横の写真",m5:"写真を送る",dl:"ダウンロード",
+ja:{name:"ピクショードロップ",m1:"スライドショー",m2:"デジタルフォトフレーム",m3:"かんたん設定",m4:"縦・横の写真",m5:"写真を送る",m6:"フォトドロップ",dl:"ダウンロード",
 h1a:"眠っているスマホを",h1b:"思い出のフォトフレームに",lead:"ピクショードロップは、ギャラリーの写真を美しいスライドショーで映し、時計付きのデジタルフォトフレームになり、同じWi-Fiの端末どうしで写真をすぐにやり取りできるアプリです。",
 getit:"ダウンロード",soon:"近日公開",tag2:"LocalSend 互換",tag3:"会員登録なし",sending:"写真を3枚送信中",
-whyT:"ピクショードロップの5つの魅力",whyS:"インストールしてフォルダを選ぶだけ。難しい設定なしで、すぐにフォトフレームに。",
-intro:[["スライドショー","フォルダごと選択、動画も再生"],["フォトフレーム","時計と日付を重ねて常時表示"],["かんたん設定","わかりやすいメニュー"],["縦・横の写真","切れずに心地よく表示"],["写真を送る","Wi-Fiですぐに転送"]],
+whyT:"ピクショードロップの6つの魅力",whyS:"インストールしてフォルダを選ぶだけ。難しい設定なしで、すぐにフォトフレームに。",
+intro:[["スライドショー","フォルダごと選択、動画も再生"],["フォトフレーム","時計と日付を重ねて常時表示"],["かんたん設定","わかりやすいメニュー"],["縦・横の写真","切れずに心地よく表示"],["写真を送る","Wi-Fiですぐに転送"],["フォトドロップ","しずくと一緒にすぐフレームへ"]],
 f1T:"フォルダを選べば、新しい写真も自動で",f1:["ギャラリーのフォルダを丸ごと複数選択、新しく撮った写真も自動で追加","写真がゆっくり四方向に動く「4面パン」(速度4段階)","フェード・スライドの切り替えとランダム再生","動画も一緒に再生、音のオン/オフと最大再生時間","左右スワイプで前・次の写真へ"],
 c1:"旅行・夕焼け",c2:"夏の海",c3:"街の夜",c4:"春・桜(縦の写真)",
 f2T:"時計付きのフレームが、リビングの主役に",f2:["2種類の時計スキン(2行・1行)とサイズ・フォント・色","12/24時間表示、日付、国ごとのタイムゾーン","画面をつけたままフォトフレームとして","家族から届いた写真を確認なしで受け取り、すぐ表示"],
@@ -422,16 +458,17 @@ sTitle:"設定",s1:"表示方法",s1v:"4面パン",s2:"回転速度",s2v:"ふつ
 f4T:"縦の写真も、横の画面で心地よく",f4S:"横向きの画面に縦の写真が出ても顔が切れないよう、3つの方法から選べます。",
 modes:[["そのまま全面表示","画面いっぱいに表示してゆっくりパン"],["切れを少なく","写真の75%以上を常に表示、余白はぼかし背景"],["全体表示 + ゆっくりズーム","写真全体を見せながらなめらかにズーム"]],def:"標準",
 f5T:"ケーブル不要、Wi-Fiですぐに",f5:["同じWi-Fiの端末どうしで写真・動画をすぐに転送","LocalSend互換:Windows・Mac・Linux・iPhone・Androidとやり取り","受け取った写真はギャラリーの「PicShowDrop」アルバムに保存","スライドショー中も受信待機、PINで安心"],
+f6T:"写真がしずくのように、ぽとんとフレームへ",f6:["スマホから送ると、フレームにしずくが落ちて広がり、届いた写真がすぐに現れます","誰から届いたか、何枚目かも一緒に表示","複数枚なら届いた写真をすべて先に見せてから、元のスライドショーへ","フレーム側で「確認せずに受信」をオンにすれば、触らなくても大丈夫"],from:"ママのスマホから · 1/3",
 n1:"自分のスマホ",n2:"PC・ノートPC",n3:"同じWi-Fi",
 pT:"無料で始めて、気に入ったらPro",pS:"時計・表示方法・動画・送受信は無料版でもすべて使えます。Proは一度の購入でずっと使えます。",
 fr:"無料",frP:"すべての機能をお試し",prP:"買い切り・永久ライセンス",pf:["スライドショーは最大200枚(ランダムなら毎回違う200枚)","10分ごとに1分間ぼかし表示","時計・表示方法・動画・送受信はすべて利用可"],pp:["写真の枚数無制限","いつでもくっきり","広告なし","購入履歴はGoogle Play / Apple IDに残り、復元可能"],
 cT:"今夜、スマホをフォトフレームにしてみませんか",cN:"LocalSendアプリ(Windows・Mac・Linux・iPhone・Android)とも写真をやり取りできます。",foot:"お問い合わせ・ご提案をお待ちしています。",
 loc:"ja-JP",title:"ピクショードロップ PicShowDrop"},
-en:{name:"PicShowDrop",m1:"Slideshow",m2:"Digital frame",m3:"Easy settings",m4:"Portrait & landscape",m5:"Send photos",dl:"Download",
+en:{name:"PicShowDrop",m1:"Slideshow",m2:"Digital frame",m3:"Easy settings",m4:"Portrait & landscape",m5:"Send photos",m6:"Photo drop",dl:"Download",
 h1a:"Turn a sleeping phone",h1b:"into a photo frame",lead:"PicShowDrop plays your gallery as a beautiful slideshow, becomes a digital photo frame with a clock, and sends photos straight between devices on the same Wi-Fi.",
 getit:"Get it on",soon:"Coming soon",tag2:"Works with LocalSend",tag3:"No sign-up",sending:"Sending 3 photos",
-whyT:"Five reasons to love PicShowDrop",whyS:"Install it, pick your folders, done. No complicated setup before your frame is running.",
-intro:[["Photo slideshow","Whole folders, videos too"],["Digital frame","Clock and date, always on"],["Easy settings","Clear, simple menus"],["Portrait & landscape","No awkward cropping"],["Send photos","Straight over Wi-Fi"]],
+whyT:"Six reasons to love PicShowDrop",whyS:"Install it, pick your folders, done. No complicated setup before your frame is running.",
+intro:[["Photo slideshow","Whole folders, videos too"],["Digital frame","Clock and date, always on"],["Easy settings","Clear, simple menus"],["Portrait & landscape","No awkward cropping"],["Send photos","Straight over Wi-Fi"],["Photo drop","Lands on the frame with a splash"]],
 f1T:"Pick a folder, new photos join on their own",f1:["Select several gallery folders at once; newly taken photos are added automatically","Four-way pan slowly glides across each photo (4 speeds)","Fade and slide transitions, shuffle order","Videos play too, with sound on or off and a maximum length","Swipe left or right for the previous or next photo"],
 c1:"Travel · sunset",c2:"Summer sea",c3:"City at night",c4:"Spring blossom (portrait)",
 f2T:"A frame with a clock, the new star of your living room",f2:["Two clock skins (two-line, one-line) with size, font and colour","12/24-hour time, date, and time zones by country","Stays awake as a frame on your shelf","Photos from family arrive automatically and join the show"],
@@ -440,14 +477,15 @@ sTitle:"Settings",s1:"Display mode",s1v:"Four-way pan",s2:"Pan speed",s2v:"Norma
 f4T:"Portrait photos look right on a landscape screen",f4S:"When a tall photo meets a wide screen, choose how it is shown so faces never get cut off.",
 modes:[["Fill the screen","Fills the screen and pans slowly"],["Less cropping","Always shows at least 75% of the photo, with a soft blurred background"],["Show all + slow zoom","Shows the whole photo with a gentle zoom"]],def:"Default",
 f5T:"No cables, straight over Wi-Fi",f5:["Send photos and videos between devices on the same Wi-Fi","Works with LocalSend on Windows, Mac, Linux, iPhone and Android","Received photos are saved to the PicShowDrop album in your gallery","Ready to receive even during a slideshow, protected by PIN"],
+f6T:"Photos land on the frame like a drop of water",f6:["Send from your phone and a drop falls onto the frame, ripples out, and your photo appears","Shows who sent it and which photo of the set it is","Several photos? They all play first, then the slideshow carries on","Turn on \"Accept without asking\" on the frame and nobody has to touch it"],from:"From Mom's phone · 1/3",
 n1:"My phone",n2:"PC · laptop",n3:"Same Wi-Fi",
 pT:"Start free, go Pro when you love it",pS:"Clock, display modes, videos and sending are all included in the free version. Pro is a one-time purchase, yours for life.",
 fr:"Free",frP:"Try every feature",prP:"One-time purchase · lifetime",pf:["Slideshow of up to 200 photos (a different 200 each time on shuffle)","Soft blur for 1 minute every 10 minutes","Clock, display modes, videos and sending all included"],pp:["Unlimited photos","Always sharp","No ads","Purchase is tied to your Google Play / Apple ID and can be restored"],
 cT:"Stand your phone up as a frame tonight",cN:"Also sends and receives with the LocalSend app on Windows, Mac, Linux, iPhone and Android.",foot:"Questions and ideas are always welcome.",
 loc:"en-US",title:"PicShowDrop"}
 };
-const icons=['<path d="M4 6h16v12H4z M8 14l3-3 3 3 2-2 3 3"/>','<path d="M3 4h18v14H3z M8 22h8 M12 18v4"/>','<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3"/>','<path d="M3 7h12v10H3z M17 4h4v16h-4z"/>','<path d="M12 19V5 M5 12l7-7 7 7"/>'];
-const ids=['slideshow','frame','settings','orient','send'];
+const icons=['<path d="M4 6h16v12H4z M8 14l3-3 3 3 2-2 3 3"/>','<path d="M3 4h18v14H3z M8 22h8 M12 18v4"/>','<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3"/>','<path d="M3 7h12v10H3z M17 4h4v16h-4z"/>','<path d="M12 19V5 M5 12l7-7 7 7"/>','<path d="M12 3c-3 4-6 7.5-6 10.5a6 6 0 0 0 12 0C18 10.5 15 7 12 3z"/>'];
+const ids=['slideshow','frame','settings','orient','send','drop'];
 const $=i=>document.getElementById(i);
 const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
 const shot=(k)=>{ // k: 0 fill, 1 limited, 2 show all
@@ -470,7 +508,7 @@ function set(l){
  document.querySelectorAll('[data-t]').forEach(e=>{const v=D[e.dataset.t];if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  $('intro').innerHTML=D.intro.map((x,i)=>'<a href="#'+ids[i]+'"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg></span><b>'+x[0]+'</b><span>'+x[1]+'</span></a>').join('');
- for(const k of ['f1','f2','f3','f5','pf','pp'])$(k).innerHTML=li(D[k]);
+ for(const k of ['f1','f2','f3','f5','f6','pf','pp'])$(k).innerHTML=li(D[k]);
  $('modes').innerHTML=D.modes.map((m,i)=>'<div class="mode'+(i===1?' on':'')+'"><div class="scr">'+shot(i)+'</div><b>'+m[0]+(i===1?'<span class="badge">'+D.def+'</span>':'')+'</b><span>'+m[1]+'</span></div>').join('');
  document.querySelectorAll('img[data-shot]').forEach(im=>{
   const n=im.dataset.shot,src=['shots/'+n+'-'+l+'.png','shots/'+n+'.png'];let k=0;
